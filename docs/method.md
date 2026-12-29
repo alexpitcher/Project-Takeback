@@ -46,3 +46,11 @@ Every proposal includes a human acceptance check, an automation preservation che
 For selected repeated or disruptive workflows, compare the assisted and existing manual/native routes when feasible: time to first verified useful result, total elapsed time, active operator minutes, avoidable interventions, device or service downtime, rework, recovery effort and correct terminal outcome. Do not trade correctness or safety for speed. Record uncertainty; no arbitrary global deadlines.
 
 Use the [worksheet](/downloads/assessment.md) to capture the baseline, findings and proposed improvements. Repeat after targeted changes; do not claim benefits before demonstrating them.
+
+## Proportionate verification
+
+Test to resolve uncertainty, not to accumulate passing checks. For each material risk, select the cheapest credible evidence: existing observations or static inspection, then focused unit/component or integration tests with injected failures, then a representative end-to-end test where the actual integration matters. Use the real artefact and native environment when necessary; mocks cannot prove a real boot, deployment or hardware outcome. Avoid rebuilding or repeating all unrelated tests after a narrow change; rerun affected checks and a relevant final smoke test. Reuse existing evidence only when it still applies to the changed artefact and context.
+
+Before expensive verification, identify the decision the test will inform, the expected evidence and when further testing would cease to be useful. Parallelise independent tests only where resources and shared state make that safe. Preserve mandatory checks and report untested material risks; no arbitrary universal test count, full-system test suite or absolute time limit. The operator should not have to choose implementation details for routine engineering decisions.
+
+In diagnostic experiments, preserve the question and relevant operating conditions. A failure or throttle event can be a valid diagnostic result, not a failed diagnostic workflow. Do not silently alter the investigated behaviour, hide failed runs or weaken actual hardware, platform or safety protections merely to make the outcome green. Distinguish delivery acceptance from the system behaviour being investigated.

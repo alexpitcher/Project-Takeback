@@ -34,3 +34,5 @@ Measure useful outcomes and operator attention, not activity or apparent progres
 - Test the smallest representative end-to-end slice before occupying a person's device or disrupting a service.
 - Preserve ordinary safety controls and scoped identity. A ready-to-use interface is not a grant of new authority.
 - Treat a human's ability to finish the task as evidence of design quality, not a test of the human.
+
+- Verify proportionately: use the fastest credible test that answers the material uncertainty. Reuse valid evidence, test changed behaviour and keep full-system trials for integration risks. Stop adding checks when they no longer change the delivery decision. Never alter the behaviour under investigation just to make a test pass.

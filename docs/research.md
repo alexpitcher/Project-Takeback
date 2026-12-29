@@ -27,3 +27,8 @@ Takeback draws on human factors, systems engineering and developer-experience re
 - [AIOpsLab](https://microsoft.github.io/AIOpsLab/) motivates reproducible operational faults with independent evidence.
 
 Evaluate both authorised should-act tasks and similar genuine should-abstain cases. Include held-out novel tasks, partial failures and takeover. Grade actual effects, not a prescribed tool transcript. A benchmark is not an authority boundary, and observed safe behaviour does not replace independently enforced policy.
+
+## Proportionate software verification
+
+- Martin Fowler, [Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html), and Ham Vocke (2018), [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html): favour a balanced portfolio of focused low-level and integration tests, with fewer costly broad-stack tests for their unique coverage. The pyramid is a heuristic, not a mandated ratio.
+- Google Testing Blog (2015), [Just Say No to More End-to-End Tests](https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html): test feedback speed, reliability and diagnostic specificity matter alongside defect detection. Apply the principle by selecting representative end-to-end trials when integration is the actual uncertainty, not by eliminating them.
