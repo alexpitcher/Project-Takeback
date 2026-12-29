@@ -1,23 +1,37 @@
-# Take back control.
+# Check you can still run what your AI built.
 
-AI can build extraordinary things. You should still be able to run them.
+Pick one job you normally leave to AI. Do it yourself, using only the written instructions. Fix whatever stops you.
 
-Project Takeback is an open methodology for engineering systems that remain understandable, operable and recoverable by their human owners — without limiting what capable automation can achieve.
+Takeback is a guide and a worksheet for doing that. There's nothing to install. If you'd rather start with an agent, there's a set of instructions that has it inspect your project and report the gaps without changing anything.
 
-## The test is simple.
+## What it looks like on a real project
 
-If every AI assistant disappeared tomorrow, could you still operate what you built? And if one failed halfway through a change, could you take over without needing another assistant to tell you what happened?
+[PeerForum](https://github.com/alexpitcher/PeerForum) is a small self-hosted forum. We had an agent follow its README on a test copy to answer one question: if the forum broke, could its owner get last night's posts back?
 
-Useful automation should expand your capacity, not create a new job supervising it.
+- **Making a backup worked.** The README gives the exact commands.
+- **Restoring it didn't always.** The README covers this in one sentence, with no commands. The obvious guess is to unpack the backup over the old files. After a crash, that ran without an error and restored nothing.
+- **Taking over a half-finished update worked.** With the old version removed and the new one not started, the README's original start command brought every post back.
 
-## What Takeback is
+The fix is one tested command for the README. [See the whole example](/example/), including what we didn't test and why a person still needs to repeat it.
 
-A practical way to assess existing infrastructure, software and workflows, find genuine dependencies on AI, and remove the most consequential points of friction. It combines human-factors research, operational engineering and developer experience with evidence-led checks.
+## What changes in how you work
 
-Takeback is not anti-AI, an agent sandbox, a prescriptive permission model or another orchestration platform. Use the tools you already have. Make them easier to discover, operate, verify and recover.
+| | Without Takeback | With Takeback |
+| --- | --- | --- |
+| AI finishes some work | It runs, so you move on. | You try one important job from the instructions before you call it done. |
+| Something breaks | You ask the AI what to do. | You follow steps that someone has already tried. |
+| AI stops halfway | You ask another AI to work out what happened. | You know where to look, what finished and what's safe to do next. |
+| The next job | AI does it. | AI still does it. You know you could too. |
 
-## Use it on your own project
+## Try it on yours
 
-Start with a single representative workflow. Walk it without AI, then rehearse taking over from an interrupted automated run. Compare the real outcomes, including your time and attention. Improve the smallest thing that makes the biggest difference.
+1. Choose one job that would hurt if you couldn't do it, such as restoring a backup or undoing an update.
+2. Do it on a test copy, without AI or old chats. Write down where you get stuck.
+3. Do it again, starting from a run that stopped halfway.
+4. Mark each one ready, friction, blocked or unknown. Fix the worst gap, then try again.
 
-[Read the assessment method](/method/) · [Get the portable skill and worksheet](/toolkit/)
+[Get the worksheet and agent instructions](/toolkit/) or [read the full method](/method/).
+
+## What it isn't
+
+Takeback isn't against AI, and it doesn't limit what your agents can do. It won't certify a system or guarantee that a recovery will work. It tells you what you tried, what happened and what you still don't know.
