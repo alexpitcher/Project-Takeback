@@ -29,7 +29,9 @@ Open http://localhost:8000. Edit Markdown in `docs/` and rebuild. The site delib
 
 ## Publishing
 
-Netlify reads `netlify.toml` (build command and `dist` output). Create a separate Netlify project connected to this repository and its `main` branch; add `takeback.alexpitcher.co.uk` as a custom domain, then configure the CNAME to the exact assigned Netlify hostname in the domain's authoritative DNS. Verify HTTPS and all public pages after deployment. Do not alter the parent website or assume DNS is configured from the presence of this file. Hosting remains replaceable: any static host can serve `dist/`.
+Netlify reads `netlify.toml` (build command and `dist` output). The deployment project is [`alexpitcher-takeback`](https://app.netlify.com/projects/alexpitcher-takeback), in the same Netlify team as the parent website. Its Netlify hostname is `alexpitcher-takeback.netlify.app`.
+
+For continuous delivery, ensure the Netlify project's Continuous deployment settings link this repository and the production branch is `main`. In Domain management, add `takeback.alexpitcher.co.uk` as a custom domain and configure its CNAME to `alexpitcher-takeback.netlify.app` in the domain's authoritative DNS (unless Netlify DNS manages the record automatically). Verify HTTPS and all public pages after deployment. The initial upload alone does not establish Git continuous deployment or custom-domain routing. Do not alter the parent website or assume DNS is configured from the presence of this file. Hosting remains replaceable: any static host can serve `dist/`.
 
 Use local build and link checks before publishing. See [Netlify configuration](https://docs.netlify.com/build/configure-builds/file-based-configuration/) and [custom domains](https://docs.netlify.com/manage/domains/get-started-with-domains/).
 
