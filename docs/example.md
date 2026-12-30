@@ -4,7 +4,7 @@ Plant Log is a tiny app that remembers when you last watered each plant. AI wrot
 
 This is how Takeback gets them from "it works" to "I can run it".
 
-*The app, the commands and the screenshots are real, and you can [try them yourself](https://github.com/alexpitcher/Project-Takeback/tree/main/examples/plant-log). AI wrote the app for this page, with one common mistake left in on purpose. The conversation is made up to show how it goes.*
+*The app, the commands and the screenshots are real, and you can [try them yourself](https://github.com/alexpitcher/Project-Takeback/tree/main/examples/plant-log). AI wrote the app for this page, with one common mistake left in on purpose. The conversation is made up to show how it goes. We ran it on Docker for Linux.*
 
 ## 1. Pick one job
 
