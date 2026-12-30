@@ -4,7 +4,8 @@ Check you can still run what your AI built. Pick one job you normally leave to A
 
 Takeback is a guide, a worksheet and a set of instructions you can give an agent. It works with any AI model, or none. The public site is intended for https://takeback.alexpitcher.co.uk. This repository is its source of truth.
 
-- [A real example](docs/example.md)
+- [A small app, step by step](docs/example.md), with [the code](examples/plant-log)
+- [A real project: PeerForum](docs/peerforum.md)
 - [Principles](docs/principles.md)
 - [Assessment method](docs/method.md)
 - [Recovery and takeover](docs/takeover.md)
