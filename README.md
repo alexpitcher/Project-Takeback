@@ -1,9 +1,10 @@
 # Project Takeback
 
-Human control. AI capability. Neither at the expense of the other.
+Check you can still run what your AI built. Pick one job you normally leave to AI, do it yourself using only the written instructions, and fix whatever stops you.
 
-Project Takeback is an open, model-independent methodology for assessing and improving human operability in AI-assisted engineering. The public site is intended for https://takeback.alexpitcher.co.uk. This repository is its source of truth.
+Takeback is a guide, a worksheet and a set of instructions you can give an agent. It works with any AI model, or none. The public site is intended for https://takeback.alexpitcher.co.uk. This repository is its source of truth.
 
+- [A real example](docs/example.md)
 - [Principles](docs/principles.md)
 - [Assessment method](docs/method.md)
 - [Recovery and takeover](docs/takeover.md)

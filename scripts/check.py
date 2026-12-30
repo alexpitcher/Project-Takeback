@@ -20,7 +20,7 @@ class Page(HTMLParser):
                 self.links.append(attrs[name])
 
 pages = list(dist.rglob("*.html"))
-assert len(pages) == 7, pages
+assert len(pages) == 8, pages
 for file in pages:
     p = Page()
     p.feed(file.read_text())

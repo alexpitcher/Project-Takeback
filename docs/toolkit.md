@@ -1,20 +1,16 @@
 # Toolkit
 
-Use Takeback with or without an AI assistant. The files below are plain Markdown, portable and readable offline.
+Two files to use on your own project, with or without an AI assistant. Both are plain Markdown.
 
 ## Start an assessment
 
-[Download the assessment worksheet](/downloads/assessment.md). Choose one workflow and record the baseline before proposing changes.
+**To do it yourself:** [download the assessment worksheet](/downloads/assessment.md). Choose one job, follow the written instructions and record what happens at each step before you change anything.
 
-[Download the portable Takeback skill](/downloads/SKILL.md). Use it as task instructions in an assistant that supports your environment. Review the scope and authority first. The skill defaults to read-only assessment and does not authorise live changes.
+**To start with an agent:** [download the Takeback skill](/downloads/SKILL.md), give it to your AI assistant and name the project or job to check. It reports which jobs a person could do without AI, where they'd get stuck and what to fix first. It's told to read and report, not to change anything, but that's an instruction and not a lock. Only give the agent access you're happy for it to have.
 
-## Example: a stalled unattended task
+## See one filled in
 
-Consider an installer or diagnostic environment that boots successfully but cannot write results and silently exits. A successful boot is not delivery. An independent check must verify effective permissions, actual outputs, visible failure and safe return to the previous environment.
-
-The cheapest improvement might be a working launcher and independent status file rather than a new orchestration system. Rehearse a failure without AI and compare equipment downtime and operator involvement before and after.
-
-This is an illustrative scenario, not a claim about a tested deployment.
+[The PeerForum example](/example/) takes one job, restoring a backup, from the first question to a tested fix. It also lists what wasn't tested.
 
 ## Contribute
 

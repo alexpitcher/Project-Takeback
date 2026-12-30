@@ -1,6 +1,7 @@
 """Generate a self-contained public website from reviewed Markdown."""
 from pathlib import Path
 from html import escape
+import re
 import shutil
 from markdown_it import MarkdownIt
 
@@ -9,7 +10,8 @@ DIST = ROOT / "dist"
 BASE = "https://takeback.alexpitcher.co.uk"
 REPO = "https://github.com/alexpitcher/Project-Takeback"
 PAGES = {
-    "home": ("Home", "Human control. AI capability. Neither at the expense of the other."),
+    "home": ("Home", "Pick one job you normally leave to AI, do it yourself from the written instructions, and fix whatever stops you."),
+    "example": ("Example", "Takeback used on a real project: could its owner get last night's posts back?"),
     "principles": ("Principles", "Six principles for human-operable AI-assisted engineering."),
     "method": ("Assessment", "A practical evidence-led assessment of human operability."),
     "takeover": ("Takeover", "Recover safely from automation failures and interrupted work."),
@@ -17,6 +19,9 @@ PAGES = {
     "toolkit": ("Toolkit", "Portable instructions and practical templates for your project."),
 }
 md = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+def anchors(html):
+    return re.sub(r"<h2>([^<]+)</h2>", lambda m: f'<h2 id="{re.sub("[^a-z0-9]+", "-", m[1].lower()).strip("-")}">{m[1]}</h2>', html)
 
 def url(key):
     return "/" if key == "home" else f"/{key}/"
@@ -54,11 +59,12 @@ def generate():
         heading = escape(heading[2:])
         if key == "home":
             lead, rest = content.strip().split("\n\n", 1)
-            intro, article = rest.split("\n\n## The test is simple.", 1)
-            body = f'''<section class="hero"><div class="hero-copy"><p class="eyebrow">An open methodology for AI-assisted engineering</p><h1>{heading}</h1><p class="lead">{escape(lead)}</p><p class="intro">{escape(intro)}</p><div class="actions"><a class="btn" href="/method/">Start an assessment <span>→</span></a><a class="secondary" href="/principles/">Read the principles ↗</a></div></div><aside class="hero-panel"><div class="panel-top">The fundamental test</div><p>Could you run it<br>without <em>AI?</em></p><div class="panel-divider"></div><p class="panel-small">Could you take over if automation failed halfway through?</p><div class="panel-bottom">Independence · Control · Recoverability</div></aside></section>
-<section class="pillars" aria-label="Six principles">{''.join(f'<a href="/principles/"><span class="pillar-name">{name}</span><span>{desc}</span></a>' for name,desc in [("Independence","Run it yourself."),("Control","Intervene and redirect."),("Recoverability","Take over when it fails."),("Verifiability","Prove the actual outcome."),("Adaptability","Keep novel work possible."),("Value","Get your time back.")])}</section><article class="prose home-prose">{md.render("## The test is simple." + article)}</article>'''
+            intro, article = rest.split("\n\n## ", 1)
+            rows = "".join(f'<li><span>{job}</span><b class="{result.lower()}">{result}</b></li>' for job, result in [("Make a backup", "Ready"), ("Restore the backup", "Friction"), ("Take over a half-finished update", "Ready")])
+            principles = "".join(f'<a href="/principles/#{name.lower()}"><span class="pillar-name">{name}</span><span>{desc}</span></a>' for name, desc in [("Independence", "You can run it yourself."), ("Control", "You can stop it, correct it or redirect it."), ("Recoverability", "You can take over when it fails."), ("Verifiability", "You can check what really happened."), ("Adaptability", "New kinds of work are still possible."), ("Value", "It saves you time.")])
+            body = f'''<section class="hero"><div class="hero-copy"><h1>{heading}</h1><p class="lead">{escape(lead)}</p><p class="intro">{escape(intro)}</p><div class="actions"><a class="btn" href="/example/">See a real example</a><a class="secondary" href="/toolkit/">Try it on your project</a></div></div><aside class="hero-panel"><h2>Could PeerForum’s owner get last night’s posts back?</h2><ul class="results">{rows}</ul><p class="panel-small">After a crash, the obvious way to restore the backup ran without an error and restored nothing.</p></aside></section><article class="prose home-prose">{md.render("## " + article)}</article><section class="home-principles"><h2>What it checks for</h2><div class="pillars">{principles}</div></section>'''
         else:
-            body = f'<div class="doc-layout"><aside class="sidenav"><p class="eyebrow">Explore Takeback</p>{nav(key)}<a href="{REPO}/blob/main/docs/{key}.md">View source ↗</a></aside><article class="prose"><p class="eyebrow">Project Takeback / {escape(label)}</p><h1>{heading}</h1>{md.render(content)}</article></div>'
+            body = f'<div class="doc-layout"><aside class="sidenav"><p class="eyebrow">Explore Takeback</p>{nav(key)}<a href="{REPO}/blob/main/docs/{key}.md">View source ↗</a></aside><article class="prose"><p class="eyebrow">Project Takeback / {escape(label)}</p><h1>{heading}</h1>{anchors(md.render(content))}</article></div>'
         out = DIST / url(key).strip("/")
         out.mkdir(exist_ok=True, parents=True)
         (out / "index.html").write_text(layout(key, body, heading), encoding="utf-8")
