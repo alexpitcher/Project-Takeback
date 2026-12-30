@@ -8,9 +8,9 @@ Two files to use on your own project, with or without an AI assistant. Both are 
 
 **To start with an agent:** [download the Takeback skill](/downloads/SKILL.md), give it to your AI assistant and name the project or job to check. It reports which jobs a person could do without AI, where they'd get stuck and what to fix first. It's told to read and report, not to change anything, but that's an instruction and not a lock. Only give the agent access you're happy for it to have.
 
-## See one filled in
+## See it done
 
-[The PeerForum example](/example/) takes one job, restoring a backup, from the first question to a tested fix. It also lists what wasn't tested.
+New to this? [Start with the small example](/example/), which has a prompt you can paste into your AI assistant. [The PeerForum example](/peerforum/) goes further, on a real project, and lists what wasn't tested.
 
 ## Contribute
 

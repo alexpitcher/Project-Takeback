@@ -4,15 +4,18 @@ Pick one job you normally leave to AI. Do it yourself, using only the written in
 
 Takeback is a guide and a worksheet for doing that. There's nothing to install. If you'd rather start with an agent, there's a set of instructions that has it inspect your project and report the gaps without changing anything.
 
-## What it looks like on a real project
+## An app that AI built
 
-[PeerForum](https://github.com/alexpitcher/PeerForum) is a small self-hosted forum. We had an agent follow its README on a test copy to answer one question: if the forum broke, could its owner get last night's posts back?
+Say AI built you a small app that remembers when you watered your plants. It works, and you've never looked inside. One day you change its title:
 
-- **Making a backup worked.** The README gave the exact commands.
-- **Restoring it didn't always.** The README covered this in one sentence, with no commands. The obvious guess was to unpack the backup over the old files. After a crash, that ran without an error and restored nothing.
-- **Taking over a half-finished update worked.** With the old version removed and the new one not started, the README's original start command brought every post back.
+![Plant Log listing Peace lily, Fern and Basil](/assets/example/before.png "Before: three plants")
+![The same app with its new title, Our plants, and an empty list](/assets/example/lost.png "After changing only the title")
 
-The fix was one tested command, and it's now in PeerForum's README. [See the whole example](/example/), including what we didn't test and why a person still needs to repeat it.
+The list was saved inside a container, which Docker throws away on every update. Nothing warned you.
+
+With Takeback, you and the agent find this together on a test copy. You learn where your data lives, add the two missing lines and write one page of notes. Then you do the job again without help. [See the whole conversation](/example/).
+
+It works on bigger projects too. On a real forum, it found [a backup that could look restored when it wasn't](/peerforum/).
 
 ## What changes in how you work
 
@@ -28,7 +31,7 @@ The fix was one tested command, and it's now in PeerForum's README. [See the who
 1. Choose one job that would hurt if you couldn't do it, such as restoring a backup or undoing an update.
 2. Do it on a test copy, without AI or old chats. Write down where you get stuck.
 3. Do it again, starting from a run that stopped halfway.
-4. Mark each one ready, friction, blocked or unknown. Fix the worst gap, then try again.
+4. Fix the worst gap, then try again.
 
 [Get the worksheet and agent instructions](/toolkit/) or [read the full method](/method/).
 

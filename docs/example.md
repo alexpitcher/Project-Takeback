@@ -1,60 +1,97 @@
-# Example: getting a forum's posts back
+# You built an app with AI. Do you know how it works?
 
-[PeerForum](https://github.com/alexpitcher/PeerForum) is a small self-hosted forum that runs in Docker. On 29 December 2026 we took one job, recovering its posts, and had an AI agent work through it with the Takeback method on a test copy with made-up posts.
+Plant Log is a tiny app that remembers when you last watered each plant. AI wrote all of it: one Python file and two Docker files. It works. Its owner has never opened any of them.
 
-## The question
+This is how Takeback gets them from "it works" to "I can run it".
 
-If the forum broke tonight, could its owner get the posts back using only the README?
+*The app, the commands and the screenshots are real, and you can [try them yourself](https://github.com/alexpitcher/Project-Takeback/tree/main/examples/plant-log). AI wrote the app for this page, with one common mistake left in on purpose. The conversation is made up to show how it goes.*
 
-## What we found
+## 1. Pick one job
 
-| Job | Result | What happened |
-| --- | --- | --- |
-| Make a backup | Ready | The README's commands worked as written. |
-| Restore the backup | Friction | It can be done, but the README had no commands, and the obvious guess can fail without telling you. |
-| Take over a half-finished update | Ready | The README's original start command brought every post back. |
+> **Owner:** An AI built this for me. It works, but I don't know how. Where do I start?
 
-## Where it went wrong
+> **Agent:** With one job you'll need to do. Let's change the title from "Plant Log" to "Our plants" without losing your list. Where do you think the list is saved?
 
-The README's whole restore instruction was: "Restore into an empty data volume while the forum is stopped, keeping file ownership." It didn't say how to empty the volume or unpack the backup.
+> **Owner:** In the app, I guess?
 
-The obvious guess is to unpack the backup over the files already there. We tried that in two situations:
-
-- **After stopping the forum normally,** it worked.
-- **After a crash,** it didn't. The command finished without an error and the forum started, but the posts were the ones from before the restore. Nothing had been rolled back.
-
-The cause is a file the backup doesn't contain. PeerForum's database keeps recent changes in a separate file until it closes properly. A crash leaves that file behind, and the database applies it again on top of the restored copy.
-
-A crash is when you're most likely to need the backup.
-
-## The fix
-
-One command, which is now in [PeerForum's README](https://github.com/alexpitcher/PeerForum#updates-and-backups). It checks that the backup can be read, empties the volume, then unpacks the backup. Run it from the folder that holds the backup. It permanently replaces the forum's current posts and accounts.
+> **Agent:** Let's find out on a test copy, so nothing real can get lost. Restart it first.
 
 ```sh
-docker stop peerforum
-docker run --rm -v peerforum-data:/data -v "$PWD:/backup" alpine sh -c \
-  'tar -tzf /backup/peerforum-backup.tar.gz >/dev/null &&
-   find /data -mindepth 1 -delete &&
-   tar -xzf /backup/peerforum-backup.tar.gz -C /data'
-docker start peerforum
+docker compose restart
 ```
 
-We repeated the crash and ran this instead. The posts from the backup came back and the newer ones were gone, as they should be. With the backup file missing, it stopped before deleting anything.
+> **Owner:** All three plants are still there. So it's fine?
 
-## Taking over halfway
+## 2. Watch it go wrong
 
-Updating PeerForum means removing the old container and starting a new one. We stopped between the two, as if an agent had disappeared mid-update. Docker listed no forum at all, but its data volume was still there. Running the README's original start command brought back every post.
+> **Agent:** Now change the title in `app.py` and update the app.
 
-## What this changes
+```sh
+docker compose up -d --build
+```
 
-Before, the owner had a backup and a sentence. They could have restored it, seen no error and believed it had worked. Now the command is in the README, they can do it themselves, and an agent can follow the same steps.
+![Plant Log listing Peace lily, Fern and Basil](/assets/example/before.png "Before: three plants")
+![The same app with its new title, Our plants, and an empty list](/assets/example/lost.png "After changing only the title")
 
-## What we didn't test
+> **Owner:** I only changed the title. Where did my plants go?
 
-- A person hasn't repeated it by hand yet. The results show the README's steps work or don't, not how easy a person finds them.
-- We built the forum from its source code at commit `bd17472` instead of downloading the published image.
-- We tested the fix with plain Docker and Docker Compose, but not on Unraid.
-- We didn't test going back to an older version of the forum.
+## 3. Understand why
 
-[Try it on your own project](/toolkit/).
+> **Agent:** The app runs in a container, which is a throwaway copy. Restarting keeps the same copy. Updating throws it away and makes a new one. Your list was saved inside the old one.
+
+> **Owner:** So every update would have wiped it?
+
+> **Agent:** Yes, and nothing would have warned you. The list has to live outside the container, in a folder on your computer.
+
+## 4. Fix it yourself
+
+The agent explains the change. The owner makes it, in `compose.yaml`:
+
+```yaml
+    volumes:
+      - ./data:/app/data
+```
+
+> **Owner:** So the left side is my folder and the right side is where the app looks?
+
+> **Agent:** Exactly. Add your plants again, change the title and update it like before.
+
+![Our plants, with Peace lily, Fern and Basil still listed](/assets/example/kept.png "The same title change after the fix")
+
+## 5. Do it without the agent
+
+> **Agent:** Now I'll stay quiet. Write down how it works in your own words. Then use only your notes to make a backup, restore it, and bring the app back after I stop it halfway through an update.
+
+The owner ends up with one page: what runs, where the plants are saved, how to change the app, how to go back, and what to check when it's down. [Read the finished page](https://github.com/alexpitcher/Project-Takeback/blob/main/examples/plant-log/after/HOW-IT-WORKS.md).
+
+If they get stuck, the notes are missing something. They add it and try again.
+
+## What changed
+
+| | Before | After |
+| --- | --- | --- |
+| Where's my list? | "In the app, I guess?" | In the `data` folder |
+| Changing the title | Wipes the list, with no warning | Keeps the list |
+| Going back to a backup | There isn't one | Four commands, already tried |
+| The app disappears | Ask the AI | Check the folder, start it again |
+| The agent's next job | It works alone | It has the same notes, and the owner can check its work |
+
+The app gained two lines. The agent can still make every change. The difference is that its owner now knows what those changes do.
+
+## Try it on yours
+
+Open your project in your AI assistant and paste this:
+
+```text
+You built this project and I don't understand how it works.
+Pick one job I'd need to do myself, such as updating it without losing data.
+Work through it with me on a test copy. Don't touch the real one.
+Ask what I think will happen before each step, then let me run it.
+Explain what I got wrong in plain words. Let me make the fix.
+Then stop helping while I write one page of notes and repeat the job from them.
+If I get stuck, help me fix the notes.
+```
+
+Start small. One job is enough for the first time.
+
+Want something less tidy? [Takeback on a real project](/peerforum/) found a backup that could look restored when it wasn't.
