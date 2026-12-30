@@ -11,12 +11,12 @@ If the forum broke tonight, could its owner get the posts back using only the RE
 | Job | Result | What happened |
 | --- | --- | --- |
 | Make a backup | Ready | The README's commands worked as written. |
-| Restore the backup | Friction | It can be done, but the README has no commands, and the obvious guess can fail without telling you. |
+| Restore the backup | Friction | It can be done, but the README had no commands, and the obvious guess can fail without telling you. |
 | Take over a half-finished update | Ready | The README's original start command brought every post back. |
 
 ## Where it went wrong
 
-The README's whole restore instruction is: "Restore into an empty data volume while the forum is stopped, keeping file ownership." It doesn't say how to empty the volume or unpack the backup.
+The README's whole restore instruction was: "Restore into an empty data volume while the forum is stopped, keeping file ownership." It didn't say how to empty the volume or unpack the backup.
 
 The obvious guess is to unpack the backup over the files already there. We tried that in two situations:
 
@@ -29,7 +29,7 @@ A crash is when you're most likely to need the backup.
 
 ## The fix
 
-One command, to go in the README. It checks that the backup can be read, empties the volume, then unpacks the backup. Run it from the folder that holds the backup. It permanently replaces the forum's current posts and accounts.
+One command, which is now in [PeerForum's README](https://github.com/alexpitcher/PeerForum#updates-and-backups). It checks that the backup can be read, empties the volume, then unpacks the backup. Run it from the folder that holds the backup. It permanently replaces the forum's current posts and accounts.
 
 ```sh
 docker stop peerforum
@@ -48,13 +48,13 @@ Updating PeerForum means removing the old container and starting a new one. We s
 
 ## What this changes
 
-Before, the owner had a backup and a sentence. They could have restored it, seen no error and believed it had worked. With the command in the README, they can do it themselves, and an agent can follow the same steps.
+Before, the owner had a backup and a sentence. They could have restored it, seen no error and believed it had worked. Now the command is in the README, they can do it themselves, and an agent can follow the same steps.
 
 ## What we didn't test
 
 - A person hasn't repeated it by hand yet. The results show the README's steps work or don't, not how easy a person finds them.
 - We built the forum from its source code at commit `bd17472` instead of downloading the published image.
-- We tested plain Docker. We didn't test Docker Compose or Unraid.
+- We tested the fix with plain Docker and Docker Compose, but not on Unraid.
 - We didn't test going back to an older version of the forum.
 
 [Try it on your own project](/toolkit/).

@@ -8,11 +8,11 @@ Takeback is a guide and a worksheet for doing that. There's nothing to install. 
 
 [PeerForum](https://github.com/alexpitcher/PeerForum) is a small self-hosted forum. We had an agent follow its README on a test copy to answer one question: if the forum broke, could its owner get last night's posts back?
 
-- **Making a backup worked.** The README gives the exact commands.
-- **Restoring it didn't always.** The README covers this in one sentence, with no commands. The obvious guess is to unpack the backup over the old files. After a crash, that ran without an error and restored nothing.
+- **Making a backup worked.** The README gave the exact commands.
+- **Restoring it didn't always.** The README covered this in one sentence, with no commands. The obvious guess was to unpack the backup over the old files. After a crash, that ran without an error and restored nothing.
 - **Taking over a half-finished update worked.** With the old version removed and the new one not started, the README's original start command brought every post back.
 
-The fix is one tested command for the README. [See the whole example](/example/), including what we didn't test and why a person still needs to repeat it.
+The fix was one tested command, and it's now in PeerForum's README. [See the whole example](/example/), including what we didn't test and why a person still needs to repeat it.
 
 ## What changes in how you work
 
